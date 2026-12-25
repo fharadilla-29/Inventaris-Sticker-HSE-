@@ -119,8 +119,8 @@ export default function StokSticker() {
           kategori: stickerForm.kategori,
           satuan: stickerForm.satuan,
           deskripsi: stickerForm.deskripsi,
-          stok: stickerForm.stok,
           image_url: stickerForm.image_url,
+          // stok TIDAK diubah saat edit — hanya via Stok Masuk
         });
       } else {
         await addSticker(stickerForm);
@@ -329,13 +329,22 @@ export default function StokSticker() {
                   </div>
                   <div className="form-group">
                     <label>Stok</label>
-                    <input
-                      type="number"
-                      min="0"
-                      value={stickerForm.stok === 0 ? '' : stickerForm.stok}
-                      onChange={(e) => setStickerForm({ ...stickerForm, stok: parseInt(e.target.value) || 0 })}
-                      placeholder="0"
-                    />
+                    {editingId ? (
+                      <input
+                        type="number"
+                        value={stickerForm.stok || 0}
+                        disabled
+                        style={{ background: 'var(--bg)', color: 'var(--text-muted)', cursor: 'not-allowed' }}
+                      />
+                    ) : (
+                      <input
+                        type="number"
+                        min="0"
+                        value={stickerForm.stok === 0 ? '' : stickerForm.stok}
+                        onChange={(e) => setStickerForm({ ...stickerForm, stok: parseInt(e.target.value) || 0 })}
+                        placeholder="0"
+                      />
+                    )}
                   </div>
                   <div className="form-group full-width">
                     <label>Deskripsi</label>

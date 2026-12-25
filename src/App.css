@@ -620,17 +620,109 @@
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
+  /* Layout */
+  .app-layout { flex-direction: column; }
+  .main-content { margin-left: 0; padding: 16px; }
+
+  /* Sidebar jadi bottom nav di mobile */
   .sidebar {
     width: 100%;
-    position: relative;
-    min-height: auto;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    top: auto;
+    height: auto;
+    flex-direction: column;
+    z-index: 200;
+    border-top: 1px solid rgba(255,255,255,0.1);
   }
-  .app-layout { flex-direction: column; }
-  .main-content { margin-left: 0; padding: 20px; }
-  .sidebar-nav { flex-direction: row; overflow-x: auto; }
-  .nav-item { white-space: nowrap; }
+
+  .sidebar-header { display: none; }
+  .sidebar-footer { display: none; }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 6px 8px;
+    gap: 2px;
+    scrollbar-width: none;
+  }
+  .sidebar-nav::-webkit-scrollbar { display: none; }
+
+  .nav-item {
+    flex-direction: column;
+    padding: 8px 10px;
+    gap: 3px;
+    min-width: 60px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .nav-icon { width: 18px; height: 18px; }
+  .nav-label { font-size: 10px; }
+  .nav-divider { display: none; }
+
+  /* Main content dengan padding bawah untuk bottom nav */
+  .main-content {
+    padding: 16px 12px 90px;
+  }
+
+  /* Page */
+  .page-header h1 { font-size: 20px; }
+
+  /* Stat cards */
+  .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .dash-stat-row { grid-template-columns: repeat(2, 1fr); }
+  .stat-value { font-size: 22px; }
+
+  /* Tables — scroll horizontal */
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 8px 10px; }
+
+  /* Toolbar */
+  .toolbar { flex-wrap: wrap; gap: 8px; }
+  .search-input { min-width: 0; flex: 1; }
+
+  /* Forms */
   .form-grid { grid-template-columns: 1fr; }
-  .search-input { min-width: 140px; }
+  .modal { max-width: 100%; margin: 8px; }
+  .modal-lg { max-width: 100%; }
+  .modal-overlay { padding: 8px; }
+
+  /* Tab nav */
+  .tab-nav { width: 100%; }
+  .tab-btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 12px; }
+
+  /* Dash row */
+  .dash-row { flex-direction: column; }
+  .flex-1, .flex-2 { min-width: 0; }
+
+  /* Items section */
+  .item-row { grid-template-columns: 1fr 60px 70px 30px; gap: 4px; }
+  .item-row-head { font-size: 10px; }
+
+  /* Catalog grid */
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  /* My orders */
+  .moc-meta { gap: 12px; }
+
+  /* Order summary */
+  .order-summary { gap: 8px; }
+  .order-stat { min-width: 70px; padding: 10px 8px; }
+  .order-stat-num { font-size: 22px; }
+
+  /* Notification banner */
+  .order-notif-banner { min-width: 0; width: calc(100vw - 32px); right: 16px; }
+}
+
+@media (max-width: 480px) {
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+  .dash-stat-row { grid-template-columns: repeat(2, 1fr); }
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+  .data-table th:nth-child(n+5),
+  .data-table td:nth-child(n+5) { display: none; }
+  .batch-summary { flex-direction: column; gap: 4px; }
 }
 
 /* ===== Modal Large ===== */
@@ -1843,3 +1935,11 @@
   transition: all 0.15s;
 }
 .pdf-link:hover { background: var(--primary); color: #fff; }
+
+/* ===== Form label locked ===== */
+.form-label-locked {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
